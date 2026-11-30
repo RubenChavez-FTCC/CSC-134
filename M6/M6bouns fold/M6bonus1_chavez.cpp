@@ -10,11 +10,12 @@
 // m6lab2_0002.cpp - Text adventure starter, version 2
 
 
-// assitied by GPT luna and Chavez
+// assisted by GPT luna and Chavez
 
 #include <iostream>
 #include <string>
 using namespace std;
+
 // ============================================================
 // PART 1: ENUMS (names for numbers)
 // The compiler counts from 0. NORTH is 0, EAST is 1, and so on.
@@ -74,7 +75,7 @@ string roomNames[NUM_ROOMS] = {
 // ADD A ROOM, step 3 of 4: add the new description at the end.
 // TRY: make this list one item shorter than NUM_ROOMS. 
 string roomDescriptions[NUM_ROOMS] = {
-"You enter in the house of Logan. It gives you a sense of nostalgia and warmth.",
+"You enter in the house of Logan. It gives you a sense of nostalgia and warmth. Try to look around and see what you can find.",
 "It's quiet, usually The dog comes and greets you but he's not here. There's nothing being made right now but there is a mug on the counter.",
 "The garage is filled with heaps of tools, decor, and some seats for everyone to sit down but they aren't here.",
 "In Logan's bedroom you see a lively room, but no one to enjoy. ",
@@ -131,7 +132,19 @@ connections[OUTSIDE][NORTH] = GARAGE;
 // PART 4: GAME STATE
 // ============================================================
 int currentRoom = ENTRANCE_HALL; // EDIT: start in any room
+int lastDisplayedRoom = -1;
 bool gameRunning = true; // KEEP: the loop runs while this is true
+
+cout << "===============================================================" << endl;
+cout << "Logan is missing, his house is quiet and empty. search around to find clues about what happen to him." << endl;
+cout << "CONTROLS: type a direction (north/n, east/e, south/s, west/w) to move," << endl;
+cout << "Type search to search the room " << endl;
+cout << "Type open to open items with a key" << endl;
+cout << "Type quit/q to quit the game." << endl;
+
+
+
+
 // ============================================================
 // PART 5: THE GAME LOOP
 // One pass of the loop is one turn:
@@ -148,8 +161,8 @@ cout << "You have uncovered the truth." << endl;
 cout << "========== THE END ==========" << endl;
 break;
 }
-// Step 1: show the room.
-
+// Step 1: show the room only when entering a different room.
+if (currentRoom != lastDisplayedRoom) {
 cout << "\nYou are in the " << roomNames[currentRoom] << endl;
 cout << roomDescriptions[currentRoom] << endl;
 // Step 1, continued: show the exits.
@@ -166,6 +179,8 @@ if (!hasExits) {
 cout << "none";
 }
 cout << endl;
+lastDisplayedRoom = currentRoom;
+}
 // Step 2: read a command. The cin >> operator reads one word.
 // TRY: type "go north". Predict what happens. Why?
 string command;

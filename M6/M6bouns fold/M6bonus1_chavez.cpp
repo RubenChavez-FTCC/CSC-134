@@ -40,6 +40,7 @@ ENTRANCE_HALL,
 KITCHEN,
 GARAGE,
 BEDROOM,
+HOME_OFFICE,
 OUTSIDE,
 // ATTIC, // EXAMPLE 1 of 4
 NUM_ROOMS // KEEP: always the last name
@@ -49,6 +50,7 @@ NOTE,
 BOX,
 BOX_KEY,
 BOX_NOTE,
+BUS_TICKET,
 NUM_ITEMS
 };
 
@@ -69,6 +71,7 @@ string roomNames[NUM_ROOMS] = {
 "Kitchen",
 "Garage",
 "Bedroom",
+"Home Office",
 "Outside",
 
 };
@@ -79,14 +82,15 @@ string roomDescriptions[NUM_ROOMS] = {
 "It's quiet, usually The dog comes and greets you but he's not here. There's nothing being made right now but there is a mug on the counter.",
 "The garage is filled with heaps of tools, decor, and some seats for everyone to sit down but they aren't here.",
 "In Logan's bedroom you see a lively room, but no one to enjoy. ",
+"Logan's home office is dusty and cluttered with papers. A desk calendar is open beside a stack of old mail.",
 "You open the garage door and see the outside. The cool breeze chills your bones, you want to warm up inside. Logan's car is parked outside, its dusty it hasn't left for a while.",
 
 };
 
 // Item data uses matching indexes across these arrays.
-string itemNames[NUM_ITEMS] = {"note", "box", "box key", "note inside the box"};
-int itemRooms[NUM_ITEMS] = {KITCHEN, BEDROOM, GARAGE, -1};
-[[maybe_unused]] int itemContainers[NUM_ITEMS] = {-1, -1, -1, BOX};
+string itemNames[NUM_ITEMS] = {"note", "box", "box key", "note inside the box", "bus ticket"};
+int itemRooms[NUM_ITEMS] = {KITCHEN, BEDROOM, GARAGE, -1, HOME_OFFICE};
+[[maybe_unused]] int itemContainers[NUM_ITEMS] = {-1, -1, -1, BOX, -1};
 
 bool itemFound[NUM_ITEMS] = {false}; 
 
@@ -96,6 +100,7 @@ string itemDescriptions[NUM_ITEMS] = {
     "The dusty box has a keyhole. It needs a key",
     "This key might fit the box in Logan's bedroom",
     "The note says Talan is behind this, I'm getting closer to the truth if you are reading this RUN NOW!",
+    "A one-way ticket to Raleigh, dated several weeks ago. Was Logan planning to leave town?",
 };
 
 
@@ -119,9 +124,11 @@ connections[ENTRANCE_HALL][NORTH] = KITCHEN;
 connections[ENTRANCE_HALL][EAST] = GARAGE;
 connections[ENTRANCE_HALL][WEST] = BEDROOM;
 connections[KITCHEN][SOUTH] = ENTRANCE_HALL; // the way back
+connections[KITCHEN][EAST] = HOME_OFFICE;
 connections[GARAGE][SOUTH] = OUTSIDE;
 connections[GARAGE][WEST] = ENTRANCE_HALL;
 connections[BEDROOM][EAST] = ENTRANCE_HALL;
+connections[HOME_OFFICE][WEST] = KITCHEN;
 connections[OUTSIDE][NORTH] = GARAGE;
 
 
@@ -135,12 +142,13 @@ int currentRoom = ENTRANCE_HALL; // EDIT: start in any room
 int lastDisplayedRoom = -1;
 bool gameRunning = true; // KEEP: the loop runs while this is true
 
-cout << "===============================================================" << endl;
-cout << "Logan is missing, his house is quiet and empty. search around to find clues about what happen to him." << endl;
-cout << "CONTROLS: type a direction (north/n, east/e, south/s, west/w) to move," << endl;
-cout << "Type search to search the room " << endl;
-cout << "Type open to open items with a key" << endl;
-cout << "Type quit/q to quit the game." << endl;
+std::cout << "===============================================================" << endl;
+std::cout << "CONTROLS: type a direction (north/n, east/e, south/s, west/w) to move," << endl;
+std::cout << "Type search to search the room " << endl;
+std::cout << "Type open to open items with a key" << endl;
+std::cout << "Type quit/q to quit the game." << endl;
+std::cout << '\n' << endl;
+std::cout << "Logan is missing, his house is quiet and empty. search around to find clues about what happen to him." << endl;
 
 
 
@@ -155,36 +163,36 @@ cout << "Type quit/q to quit the game." << endl;
 // ============================================================
 while (gameRunning) {
 if (currentRoom == OUTSIDE && itemFound[BOX_NOTE]) {
-cout << "\n========== ENDING ==========" << endl;
-cout << "You step outside with the note and learn that Talan is behind Logan's disappearance." << endl;
-cout << "You have uncovered the truth." << endl;
-cout << "========== THE END ==========" << endl;
+std::cout << "\n========== ENDING ==========" << endl;
+std::cout << "You step outside with the note and learn that Talan is behind Logan's disappearance." << endl;
+std::cout << "You have uncovered the truth." << endl;
+std::cout << "========== THE END ==========" << endl;
 break;
 }
 // Step 1: show the room only when entering a different room.
 if (currentRoom != lastDisplayedRoom) {
-cout << "\nYou are in the " << roomNames[currentRoom] << endl;
-cout << roomDescriptions[currentRoom] << endl;
+std::cout << "\nYou are in the " << roomNames[currentRoom] << endl;
+std::cout << roomDescriptions[currentRoom] << endl;
 // Step 1, continued: show the exits.
 // The loop reads one row of the map. A cell that is not -1 is an exit.
-cout << "Exits: ";
+std::cout << "Exits: ";
 bool hasExits = false;
 for (int dir = 0; dir < NUM_DIRECTIONS; dir++) {
 if (connections[currentRoom][dir] != -1) {
-cout << DIRECTION_NAMES[dir] << " ";
+std::cout << DIRECTION_NAMES[dir] << " ";
 hasExits = true;
 }
 }
 if (!hasExits) {
-cout << "none";
+std::cout << "none";
 }
-cout << endl;
+std::cout << endl;
 lastDisplayedRoom = currentRoom;
 }
 // Step 2: read a command. The cin >> operator reads one word.
 // TRY: type "go north". Predict what happens. Why?
 string command;
-cout << "\nWhat would you like to do? ";
+std::cout << "\nWhat would you like to do? ";
 if (!(cin >> command)) {
 break; 
 // KEEP: input ended (Ctrl+D). Stop the loop. Without this line, the game never ends.
@@ -198,52 +206,52 @@ if (command == "search"){
 }
 else if (command == "open") {
     if (currentRoom != BEDROOM) {
-        cout << "There is no box here to open." << endl;
+        std::cout << "There is no box here to open." << endl;
     } else if (!itemFound[BOX]) {
-        cout << "Search the bedroom to find the box first." << endl;
+        std::cout << "Search the bedroom to find the box first." << endl;
     } else if (!itemFound[BOX_KEY]) {
-        cout << "The box is locked. You need the box key." << endl;
+        std::cout << "The box is locked. You need the box key." << endl;
     } else if (itemFound[BOX_NOTE]) {
-        cout << "The box is already open." << endl;
+        std::cout << "The box is already open." << endl;
     } else {
         itemFound[BOX_NOTE] = true;
-        cout << "You unlock the box and find the note inside!" << endl;
-        cout << itemDescriptions[BOX_NOTE] << endl;
+        std::cout << "You unlock the box and find the note inside!" << endl;
+        std::cout << itemDescriptions[BOX_NOTE] << endl;
     }
 }
 else if (command == "north" || command == "n") {
 if (connections[currentRoom][NORTH] != -1) {
 currentRoom = connections[currentRoom][NORTH]; // move to the new room
 } else {
-cout << "You can't go that way." << endl;
+std::cout << "You can't go that way." << endl;
 }
 } else if (command == "east" || command == "e") {
 if (connections[currentRoom][EAST] != -1) {
 currentRoom = connections[currentRoom][EAST];
 } else {
-cout << "You can't go that way." << endl;
+std::cout << "You can't go that way." << endl;
 }
 } else if (command == "south" || command == "s") {
 if (connections[currentRoom][SOUTH] != -1) {
 currentRoom = connections[currentRoom][SOUTH];
 } else {
-cout << "You can't go that way." << endl;
+std::cout << "You can't go that way." << endl;
 }
 } else if (command == "west" || command == "w") {
 if (connections[currentRoom][WEST] != -1) {
 currentRoom = connections[currentRoom][WEST];
 } else {
-cout << "You can't go that way." << endl;
+std::cout << "You can't go that way." << endl;
 }
 } else if (command == "quit" || command == "q") {
 gameRunning = false; // Step 4 will end the loop
 } else {
 // EDIT: write your own message.
-cout << "I don't understand that command." << endl;
+std::cout << "I don't understand that command." << endl;
 }
 }
 // EDIT: write your own goodbye.
-cout << "Thanks for playing!" << endl;
+std::cout << "Thanks for playing!" << endl;
 return 0;
 }
 
@@ -253,14 +261,14 @@ const string itemDescriptions[], const int itemRooms[], bool itemFound[]) {
 
     for (int i = 0; i < NUM_ITEMS; i++) {
         if (itemRooms[i] == room && !itemFound[i]) {
-            cout << "You found the " << itemNames[i] << "!" << endl;
-            cout << itemDescriptions[i] << endl;
+            std::cout << "You found the " << itemNames[i] << "!" << endl;
+            std::cout << itemDescriptions[i] << endl;
             itemFound[i] = true;
             foundSomething = true;
         }
     }
     if (!foundSomething){
-        cout << "You don't find anything new here. " << endl;
+        std::cout << "You don't find anything new here. " << endl;
     }
 
 }

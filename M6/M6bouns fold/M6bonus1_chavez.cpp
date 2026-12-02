@@ -78,12 +78,12 @@ string roomNames[NUM_ROOMS] = {
 // ADD A ROOM, step 3 of 4: add the new description at the end.
 // TRY: make this list one item shorter than NUM_ROOMS. 
 string roomDescriptions[NUM_ROOMS] = {
-"You enter in the house of Logan. It gives you a sense of nostalgia and warmth. Try to look around and see what you can find.",
+"You enter in the house of Logan. It gives you a sense of nostalgia and warmth. The front door is locked. Try to look around and see what you can find.",
 "It's quiet, usually The dog comes and greets you but he's not here. There's nothing being made right now but there is a mug on the counter.",
 "The garage is filled with heaps of tools, decor, and some seats for everyone to sit down but they aren't here.",
-"In Logan's bedroom you see a lively room, but no one to enjoy. ",
-"Logan's home office is dusty and cluttered with papers. A desk calendar is open beside a stack of old mail.",
-"You open the garage door and see the outside. The cool breeze chills your bones, you want to warm up inside. Logan's car is parked outside, its dusty it hasn't left for a while.",
+"In Logan's bedroom you see a lively room, but no one's here to enjoy. ",
+"Logan's office is dusty and cluttered. A desk calendar is open beside a stack of old mail, but there's nothing on the calender.",
+"You open the garage door and see the outside. The cool breeze chills your bones, you want to warm up inside.",
 
 };
 
@@ -100,7 +100,7 @@ string itemDescriptions[NUM_ITEMS] = {
     "The dusty box has a keyhole. It needs a key",
     "This key might fit the box in Logan's bedroom",
     "The note says Talan is behind this, I'm getting closer to the truth if you are reading this RUN NOW!",
-    "A one-way ticket to Raleigh, dated several weeks ago. Was Logan planning to leave town?",
+    "A one-way ticket to Seattle, dated several weeks ago. Was Logan planning to leave town?",
 };
 
 
@@ -164,8 +164,8 @@ std::cout << "Logan is missing, his house is quiet and empty. search around to f
 while (gameRunning) {
 if (currentRoom == OUTSIDE && itemFound[BOX_NOTE]) {
 std::cout << "\n========== ENDING ==========" << endl;
-std::cout << "You step outside with the note and learn that Talan is behind Logan's disappearance." << endl;
-std::cout << "You have uncovered the truth." << endl;
+std::cout << "You step outside with the note and learn that Talan has something to due with Logan's disappearance." << endl;
+std::cout << "You have uncovered part of the truth." << endl;
 std::cout << "========== THE END ==========" << endl;
 break;
 }

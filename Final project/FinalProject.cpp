@@ -78,7 +78,7 @@ string roomDescriptions[NUM_ROOMS] = {
 "The garage is filled with heaps of tools, decor, and some seats for everyone to sit down but they aren't here.",
 "In Logan's bedroom you see a lively room, but no one's here to enjoy. ",
 "Logan's office is dusty and cluttered. A desk calendar is open beside a stack of old mail, but there's nothing on the calender.",
-"You open the garage door and see the outside. The cool breeze chills your bones, you want to warm up inside.",
+"You open the garage door and see the outside. The cool breeze chills your bones, you can't leave yet, you need to find out what happened to Logan.",
 
 };
 
